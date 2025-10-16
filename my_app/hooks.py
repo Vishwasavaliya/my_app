@@ -5,6 +5,114 @@ app_description = "It is a demo-app"
 app_email = "vishwa123@gmail.com"
 app_license = "mit"
 
+after_install = "my_app.workflow.sales_order_workflow.create_sales_order_workflow"
+
+app_include_js = "/assets/my_app/js/customer_list.js"
+
+before_install = "my_app.custom_hooks.before_install"
+after_install = "my_app.custom_hooks.after_install"
+
+doc_events = {
+    "Customer": {
+        "before_save": "my_app.custom_hooks.before_save_customer",
+        "after_delete": "my_app.custom_hooks.after_delete_customer"
+    }
+}
+
+app_include_js = [
+    "/assets/my_app/js/hide_buttons.js"
+]
+
+on_session_creation = [
+    "my_app.api.after_login"
+]
+
+on_logout = [
+    "my_app.api.after_logout"
+]
+
+website_route_rules = [
+    {"from_route": "/products/<route>", "to_route": "product"}
+]
+
+doctype_list_js = {
+    "Student": "public/js/student_list.js"
+}
+doctype_list_js = {
+    "Customer": "public/js/cust_list.js"
+}
+
+app_include_js = "/assets/my_app/js/pop_message.js"
+
+app_include_js = "/assets/my_app/js/desk.js"
+app_include_css = "/assets/my_app/css/desk.css"
+
+web_include_js = "/assets/my_app/js/web.js"
+web_include_css = "/assets/my_app/css/web.css"
+
+extend_bootinfo = "my_app.boot.my_bootinfo"
+
+override_doctype_class = {
+    "Student": "my_app.events.CustomStudent",
+    # "ToDo": "custom_app.overrides.CustomToDo",
+    #  "Student": "my_app.overrides.CustomStudent",
+}
+
+scheduler_events = {
+    "daily": [
+        "my_app.student_status_update.mark_inactive_students"
+    ],
+    "cron": {
+        # runs every day at 14:00 (server timezone)
+        "0 14 * * *": [
+            "my_app.cust_scheduler.fix_customer_group_sequences"
+        ]
+    }
+}
+
+fixtures = [
+    {
+        "doctype": "Vehicle Type",
+        "filters": {"is_standard": 1}
+    }
+]
+
+doc_events = {
+    "Customer": {
+        # "before_insert": "my_app.cust_events.set_customer_group_count",
+         "validate": "my_app.cust_unique.validate_custom_unique_row",
+         "after_insert": "my_app.cust_events.update_customer_group_count",
+        "on_update": "my_app.cust_events.update_customer_group_count",
+        "on_trash": "my_app.cust_events.update_customer_group_count",
+        "on_update": "my_app.cust_message.customer_on_update"
+    },
+    #  "Sales Invoice": {
+    #     "on_submit": "my_app.notifications.send_sales_invoice_email"
+    # }
+}
+doctype_js = {
+    "Customer" : "/public/js/action.js",
+}
+
+notification_config = "my_app.notifications.get_notification_config"
+
+override_whitelisted_methods = {
+    "frappe.desk.doctype.event.event.get_events": "my_app.overrides.get_events"
+}
+# scheduler_events = {
+#     "all": [
+#         "my_app.tasks.run_everytime"
+#     ],
+#     "daily": [
+#         "my_app.tasks.daily_backup"
+#     ],
+#     "cron": {
+#         "0 9 * * *": [
+#             "my_app.tasks.generate_big_report"
+#         ]
+#     }
+# }
+
 # Apps
 # ------------------
 
@@ -58,7 +166,6 @@ app_license = "mit"
 
 # application home page (will override Website Settings)
 # home_page = "login"
-
 # website user home page (by Role)
 # role_home_page = {
 # 	"Role": "home_page"
@@ -125,12 +232,17 @@ app_license = "mit"
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
 # }
 
+# my_app/hooks.py
+
 # DocType Class
 # ---------------
 # Override standard doctype classes
 
 # override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
+# 	# "ToDo": "custom_app.overrides.CustomToDo"
+#     # "Student": "my_app.overrides.CustomStudent"
+#     "Student": "my_app.events.CustomStudent"
+
 # }
 
 # Document Events
@@ -164,7 +276,40 @@ app_license = "mit"
 # 	"monthly": [
 # 		"my_app.tasks.monthly"
 # 	],
+#     "cron": {
+#         "* * * * *": [
+#             "my_app.tasks.cron"
+#         ]
+#     }
 # }
+
+# scheduler_events = {
+#     "all": [
+#         "my_app.tasks.run_everytime"
+#     ],
+#     "hourly": [
+
+#         "my_app.tasks.hourly_cleanup"
+#     ],
+
+  
+#     "daily": [
+#         "my_app.tasks.daily_backup"
+#     ],
+
+   
+#     "monthly": [
+#         "my_app.tasks.monthly_billing"
+#     ],
+
+
+#     "cron": {
+#         "0 9 * * *": ["my_app.tasks.morning_reminder"],   # Every day at 9AM
+#         "*/15 * * * *": ["my_app.tasks.every_15_mins"],   # Every 15 minutes
+#         "30 18 * * 5": ["my_app.tasks.friday_evening"],   # Friday at 6:30PM
+#     }
+# }
+
 
 # Testing
 # -------

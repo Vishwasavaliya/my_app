@@ -1,0 +1,7 @@
+.myapp-banner {
+  background: linear-gradient(90deg,#0ea5e9,#9333ea);
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}

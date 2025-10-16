@@ -1,0 +1,12 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+  {% if doc %}
+    <h1>{{ doc.product_name }}</h1>
+    <p>{{ doc.description }}</p>
+    <p><b>Price:</b> ₹{{ doc.price }}</p>
+  {% else %}
+    <h1>Product not found</h1>
+    <p>{{ message }}</p>
+  {% endif %}
+{% endblock %}

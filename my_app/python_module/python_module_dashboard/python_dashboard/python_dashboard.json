@@ -1,0 +1,32 @@
+{
+ "cards": [
+  {
+   "card": "Card One"
+  },
+  {
+   "card": "Maximum of Age"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Dashboard Chart One",
+   "width": "Full"
+  },
+  {
+   "chart": "Bar Chart",
+   "width": "Full"
+  }
+ ],
+ "creation": "2025-08-26 12:18:52.749964",
+ "dashboard_name": "Python Dashboard",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 1,
+ "is_standard": 1,
+ "modified": "2025-08-29 10:08:46.342878",
+ "modified_by": "Administrator",
+ "module": "Python Module",
+ "name": "Python Dashboard",
+ "owner": "Administrator"
+}

@@ -5,3 +5,35 @@
 tags
 node_modules
 __pycache__
+# System / OS files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build & Node
+node_modules/
+dist/
+build/
+*.egg-info/
+*.swp
+tags
+
+# IDE / Editor stuff
+.vscode/
+.idea/
+
+# Bench & Frappe specific (important!)
+sites/
+../../../sites/
+sites/*/private/
+sites/*/logs/
+sites/*/files/
+
+# Logs and temporary files
+*.log
+*.sqlite3
